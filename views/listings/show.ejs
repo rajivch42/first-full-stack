@@ -1,0 +1,95 @@
+<% layout('layout/boilerplate') %>
+
+  
+  <script>
+    let mapToken = "<%= process.env.MAP_TOKEN %>";
+    const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>;
+
+  </script>
+
+  <div class="listing-container">
+    <h3 class="listing-title">Listing Details</h3>
+    <ul class="listing-details">
+      <li class="listing-item title"><%= listing.title %></li>
+      <li class="listing-item image">
+        <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+      </li>
+      <li class="listing-item description"><b>Created by:</b> <i><%= listing.owner.username%></i></li>
+      <li class="listing-item description"><%= listing.description %></li>
+      <li class="listing-item price">&#8377;<%= listing.price.toLocaleString("en-IN") %></li>
+      <li class="listing-item location"><%= listing.location %></li>
+      <li class="listing-item country"><%= listing.country %></li>
+      <div class = "button-group">
+        <form action="/list/<%= listing._id %>/edit" method="GET">
+          
+          <button type="submit" class="btn btn-red btn-add">Edit</button>
+        </form>
+
+        <form action="/list/<%= listing._id %>?_method=DELETE" method="POST">
+          <button type="submit" class="btn btn-red btn-delete">Delete</button>
+        </form>
+      </div>
+    </ul>
+  </div>
+<div class="container d-flex justify-content-center my-4">
+    <div class="card review-card">
+      <div class="card-header text-center">
+        <h4 class="mb-0">Leave a Review <small class="text-muted">(login for review)</small></h4>
+      </div>
+      <div class="card-body">
+        <form action="/list/<%= listing._id %>/reviews" method="POST" class="needs-validation" novalidate>
+          <fieldset class="starability-slot mb-3">
+            <legend><small>Rating:</small></legend>
+
+            <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+            <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+            <label for="first-rate1" title="Terrible">1 star</label>
+            <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+            <label for="first-rate2" title="Not good">2 stars</label>
+            <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+            <label for="first-rate3" title="Average">3 stars</label>
+            <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+            <label for="first-rate4" title="Very good">4 stars</label>
+            <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+            <label for="first-rate5" title="Amazing">5 stars</label>
+          </fieldset>
+
+          <div class="mb-3">
+            <label for="comment" class="form-label">Comment</label>
+            <textarea class="form-control" id="comment" name="review[comment]" rows="4" placeholder="Write your review..." required></textarea>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+<% if (listing.reviews.length > 0) { %>
+  <h2 class="reviews-heading">All Reviews</h2>
+  <div class="reviews-container">
+    <% listing.reviews.forEach(review => { %>
+      <div class="review-card">
+        <p class="review-author"><b><%= review.author.username %></b></p>
+        <p class="review-comment"><%= review.comment %></p>
+        <div class="review-footer">
+  <p class="starability-result" data-rating="<%= review.rating %>"></p>
+  <form method="POST" action="/list/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+    <button class="btn btn-danger btn-sm">Delete</button>
+  </form>
+</div>
+
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+
+<div class="map-wrapper">
+  <div id="map"></div>
+</div>
+<script src = " /js/map.js"></script>
+

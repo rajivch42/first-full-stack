@@ -1,0 +1,32 @@
+<nav class="custom-navbar">
+  <div class="custom-container">
+
+    <!-- Left: Brand and Home -->
+    <div class="nav-left">
+      <a class="custom-brand" href="/list">
+        <i class="fa-solid fa-compass"></i>
+      </a>
+      <a class="nav-link " href="/list">Explore</a>
+    </div>
+    <div class="search-container">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search...">
+      <button class="search-button">
+        <i class="fa-solid fa-magnifying-glass"></i> Search
+      </button>
+    </div>
+
+
+    <!-- Right: Airbnb Home + Auth -->
+    <div class="nav-right">
+      <a class="nav-link airbnb-link" href="/list/new">Airbnb your home</a>
+
+      <% if (!currUser) { %>
+        <a class="nav-link btn-style" href="/signup">Sign Up</a>
+        <a class="nav-link btn-style" href="/login">Log In</a>
+      <% } else { %>
+        <a class="nav-link btn-style" href="/logout">Log Out</a>
+      <% } %>
+    </div>
+
+  </div>
+</nav>

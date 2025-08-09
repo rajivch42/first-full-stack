@@ -1,0 +1,93 @@
+/* Main Navbar */
+.navbar {
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 0.75rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* Navbar container */
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Brand */
+.navbar-brand {
+  color: #ff385c;
+  font-size: 1.8rem;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.1);
+}
+
+/* Links */
+.nav-link {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  color: #333;
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #38ff81;
+}
+
+/* Explore link larger */
+.explore-link {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Airbnb hover effect */
+.airbnb-hover {
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  background-color: transparent;
+}
+
+.airbnb-hover:hover {
+  background-color: rgba(255, 56, 92, 0.1);
+  color: #ff385c;
+}
+
+/* Auth buttons */
+.auth-btn {
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  background-color: #ff385c;
+  color: white;
+  font-weight: 600;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.auth-btn:hover {
+  background-color: #e61e4d;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transform: translateY(-1px);
+}
+
+.auth-btn:active {
+  background-color: #d50c3f;
+  transform: translateY(0);
+}
+
+/* Navbar layout */
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+}

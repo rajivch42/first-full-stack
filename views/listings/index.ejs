@@ -1,0 +1,108 @@
+<% layout("layout/boilerplate.ejs")-%>
+    <div class="icon-strip">
+  <div class="icon-item">
+    <i class="fa-solid fa-fire"></i>
+    <p>Trending</p>
+  </div>
+  <div class="icon-item">
+    <i class="fa-solid fa-bed"></i>
+    <p>Rooms</p>
+  </div>
+  <div class="icon-item">
+    <i class="fa-solid fa-city"></i>
+    <p>Cities</p>
+  </div>
+  <div class="icon-item">
+    <i class="fa-solid fa-mountain"></i>
+    <p>Mountains</p>
+  </div>
+  <div class="icon-item">
+    <i class="fa-solid fa-chess-rook"></i>
+    <p>Castles</p>
+  </div>
+  <div class="icon-item">
+    <i class="fa-solid fa-person-swimming"></i>
+    <p>Pools</p>
+  </div>
+  <div class="icon-item">
+    <i class="fa-solid fa-campground"></i>
+    <p>Camping</p>
+  </div>
+  <div class="icon-item">
+  <i class="fa-solid fa-tree"></i>
+  <p>Nature</p>
+</div>
+
+<div class="icon-item">
+  <i class="fa-solid fa-umbrella-beach"></i>
+  <p>Beach</p>
+</div>
+
+<div class="icon-item">
+  <i class="fa-solid fa-vihara"></i>
+  <p>Temples</p>
+</div>
+  <div class="icon-item">
+    <i class="fa-solid fa-tractor"></i>
+    <p>Farms</p>
+  </div>
+  <div class="icon-item">
+    <i class="fa-solid fa-snowflake"></i>
+    <p>Arctic</p>
+  </div>
+
+  <div class="toggle-container">
+  <label class="switch">
+    <input type="checkbox" id="gstToggle">
+    <span class="slider round"></span>
+  </label>
+  <span>Display total with GST</span>
+</div>
+</div>
+
+  <div>
+        <div class="gallery">
+            <% for(let listing of allList) { %>
+                <div class="gallery-item">
+                <a href="list/<%=listing._id%>">
+                    <img src="<%= listing.image.url %>" alt="<%= listing.title %>">
+                </a>
+                <div class="card-details">
+                    <h5><%= listing.title %></h5>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> <%= listing.location %></p>
+                    <p class="price" data-base-price="<%= listing.price %>">
+                    &#8377;<%= listing.price.toLocaleString("en-IN") %>
+                    </p>
+                    <p class="gst-price" style="display: none;"></p>
+                </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggle = document.getElementById("gstToggle");
+    const priceElements = document.querySelectorAll(".price");
+    const gstElements = document.querySelectorAll(".gst-price");
+
+    toggle.addEventListener("change", function () {
+      priceElements.forEach((priceEl, index) => {
+        const basePrice = parseFloat(priceEl.getAttribute("data-base-price"));
+        const gstAmount = basePrice * 0.18;
+        const totalWithGST = basePrice + gstAmount;
+        const gstText = `Total (incl. GST): ₹${totalWithGST.toLocaleString("en-IN", {maximumFractionDigits: 2})}`;
+
+        if (this.checked) {
+          gstElements[index].textContent = gstText;
+          gstElements[index].style.display = "block";
+        } else {
+          gstElements[index].style.display = "none";
+        }
+      });
+    });
+  });
+</script>
+
+
+
