@@ -1,13 +1,171 @@
 /* General Reset */
-body {
-    
-    background-color: #f8f9fa;
-    margin: 0;
-    padding: 0;
-    font-family: "Plus Jakarta Sans", sans-serif;
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 
+main.container {
+  flex: 1 0 auto; /* Makes main take remaining vertical space */
+}
+/* Travel Website Footer Styles */
+/* Travel Website Footer Styles - Updated to match page design */
+/* Travel Website Footer Styles - Minimal Clean Design */
+.site-footer {
+  background-color: #e2e0e0;
+  color: #374151;
+  padding: 40px 0 30px 0;
+  margin-top: auto;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #f3f4f6;
+  flex-wrap: wrap;
+}
+
+.footer-left,
+.footer-center {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: #6b7280;
+  gap: 6px;
+}
+
+.footer-left i,
+.footer-center i {
+  color: #374151;
+  font-size: 16px;
+}
+
+.footer-left:hover,
+.footer-center:hover {
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.footer-right {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #6b7280;
+  font-size: 18px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.footer-icons a:hover {
+  color: #374151;
+  background-color: #f9fafb;
+}
+
+.footer-icons a[aria-label="Facebook"]:hover {
+  color: #1877f2;
+}
+
+.footer-icons a[aria-label="Twitter"]:hover {
+  color: #1da1f2;
+}
+
+.footer-icons a[aria-label="Instagram"]:hover {
+  color: #e1306c;
+}
+
+.footer-bottom {
+  text-align: center;
+}
+
+.footer-bottom p {
+  margin: 0 0 15px 0;
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 30px 0 20px 0;
+  }
+  
+  .footer-top {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .footer-links {
+    gap: 20px;
+  }
+  
+  .footer-container {
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .footer-top {
+    gap: 15px;
+  }
+  
+  .footer-icons {
+    gap: 8px;
+  }
+}
 .custom-navbar {
   background-color: #fff;
   border-bottom: 1px solid #eaeaea;
@@ -129,80 +287,6 @@ body {
     flex-wrap: wrap;
     gap: 10px;
   }
-}
-
-
-
-.site-footer{
-    margin:0 auto;
-}
-/* Footer Styling */
-.site-footer {
-    background-color: #f8f9fa;
-    padding: 30px 0;
-    border-top: 1px solid #dee2e6;
-    font-size: 0.95rem;
-}
-
-.footer-container {
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* Top part with language and icons */
-.footer-top {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
-}
-
-.footer-top > div {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-/* Social Icons */
-.footer-icons a {
-    color: #333;
-    font-size: 1.2rem;
-    margin: 0 5px;
-    transition: color 0.3s ease;
-}
-
-.footer-icons a:hover {
-    color: #007bff;
-}
-
-/* Bottom Section */
-.footer-bottom {
-    border-top: 1px solid #ccc;
-    padding-top: 10px;
-    width: 100%;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
-    margin-top: 5px;
-}
-
-.footer-links a {
-    color: #007bff;
-    text-decoration: none;
-}
-
-.footer-links a:hover {
-    text-decoration: underline;
 }
 
 
